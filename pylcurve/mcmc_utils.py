@@ -172,11 +172,11 @@ def run_burnin(sampler, startPos, nSteps, store=False, progress=True):
     iStep = 0
     if progress:
         bar = tqdm(total=nSteps)
-    for pos, prob, state in sampler.sample(startPos, iterations=nSteps, store=store):
+    for state in sampler.sample(startPos, iterations=nSteps, store=store):
         iStep += 1
         if progress:
             bar.update()
-    return pos, prob, state
+    return state.coords, state.log_prob, state.random_state
 
 
 def run_mcmc_save(sampler, startPos, nSteps, rState, file, progress=True, smoothing=0.7, start_step=0, **kwargs):
